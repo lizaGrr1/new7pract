@@ -1,0 +1,96 @@
+﻿<Window x:Class="new7pract.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:new7pract"
+        mc:Ignorable="d"
+                Title="Практическая работа №7" Height="500" Width="1000" ResizeMode="CanMinimize">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="649"/>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+        <GroupBox Header="Парень" Grid.Row="1" Grid.ColumnSpan="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Label Content="Имя:" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100"/>
+                <Label Content="Фамилия:" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100" Grid.Column="1"/>
+                <Label Content="Возраст:" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100" Grid.Column="2" Grid.ColumnSpan="1" VerticalContentAlignment="Center" />
+                <TextBox x:Name="tbGuyFirstName" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Height="50" Width="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" TextChanged="tbGuyFirstName_TextChanged"/>
+                <TextBox x:Name="tbGuyLastName" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Height="50" Width="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" TextChanged="tbGuyLastName_TextChanged"/>
+                <TextBox x:Name="tbGuyAge" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Height="50" Width="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="2" MaxLength="2"/>
+            </Grid>
+        </GroupBox>
+        <GroupBox Header="Девушка" Grid.Row="2" Grid.RowSpan="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Label Content="Имя:" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100"/>
+                <Label Content="Фамилия:" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100" Grid.Column="1"/>
+                <Label Content="Возраст:" HorizontalAlignment="Left" VerticalAlignment="Center" Width="100" Grid.Column="2" Grid.ColumnSpan="1" VerticalContentAlignment="Center"/>
+                <TextBox x:Name="tbGirlFirstName" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Height="50" Width="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" TextChanged="tbGirlFirstName_TextChanged"/>
+                <TextBox x:Name="tbGirlLastName" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Height="50" Width="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" TextChanged="tbGirlLastName_TextChanged"/>
+                <TextBox x:Name="tbGirlAge" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Height="50" Width="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="2" MaxLength="2"/>
+            </Grid>
+        </GroupBox>
+        <GroupBox Header="Сравнение" Grid.Row="3" Grid.ColumnSpan="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="btnCompareBoy" Content="Сравнить от&#xD;&#xA; лица парня" HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="100" Click="btnCompareBoy_Click" Grid.Column="3" Grid.Row="2" />
+                <Button x:Name="btnClear" Content="Очистить&#xD;&#xA;все" HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="100" Grid.Column="4" Click="btnClear_Click" Grid.Row="2"/>
+                <Button x:Name="btnCompareGirl" Content="Сравнить от &#xD;&#xA;лица девушки" HorizontalAlignment="Center" VerticalAlignment="Top" Height="50" Width="100" Click="btnCompareGirl_Click" Grid.Column="3"  Grid.RowSpan="1" Margin="0,9,0,0" Grid.Row="1" />
+                <Button x:Name="btnAddGuy" Content="Добавить &#xA;парня" HorizontalAlignment="Center" Height="50" VerticalAlignment="Top" Width="100" Grid.RowSpan="1" Margin="0,9,0,0" Grid.Row="1" Click="btnAddGuy_Click"/>
+                <Button x:Name="btnCloneGuy" Content="Клонировать&#xA;парня" HorizontalAlignment="Center" Height="50" VerticalAlignment="Center" Width="100" Grid.Column="1" Click="btnCloneGuy_Click" Grid.Row="2"/>
+                <Button x:Name="btnAddGirl" Content="Добавить &#xA;девушку" HorizontalAlignment="Center" Height="50" VerticalAlignment="Center" Width="100" Grid.Row="2" Click="btnAddGirl_Click"/>
+                <Button x:Name="btnCloneGirl" Content="Клонировать&#xA;девушку" HorizontalAlignment="Center" Height="50" VerticalAlignment="Center" Width="100" Grid.Column="2" Click="btnCloneGirl_Click" Grid.Row="2"/>
+                <TextBox x:Name="tbCloneGuy" Grid.Column="1" HorizontalAlignment="Center" Height="50" TextWrapping="Wrap" VerticalAlignment="Top" Width="100" Margin="0,9,0,0" Grid.Row="1"/>
+                <TextBox x:Name="tbCloneGirl" Grid.Column="2" HorizontalAlignment="Center" Height="50" TextWrapping="Wrap" VerticalAlignment="Top" Width="100" Margin="0,9,0,0" Grid.Row="1"/>
+                <Label Grid.Column="1" Content="№ строки:" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100"/>
+                <Label Grid.Column="2" Content="№ строки:" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100"/>
+            </Grid>
+        </GroupBox>
+        <Menu Height="25" Grid.ColumnSpan="2" Margin="0,2,0,2">
+            <MenuItem x:Name="miActions" Header="Действия" Click="miActions_Click" ToolTip="Действия, не связанные с расчетом по заданию" Height="25">
+                <MenuItem x:Name="miInfo" Header="О программе" Click="miInfo_Click"/>
+                <Separator></Separator>
+                <MenuItem x:Name="miExit" Header="Выход" Click="miExit_Click"></MenuItem>
+            </MenuItem>
+        </Menu>
+        <DataGrid x:Name="dgGuy" Grid.Column="1" Grid.Row="1" Grid.RowSpan="2" AutoGenerateColumns="False"/>
+        <DataGrid x:Name="dgGirl" Grid.Column="1" Grid.Row="3" AutoGenerateColumns="False"/>
+
+    </Grid>
+</Window>
